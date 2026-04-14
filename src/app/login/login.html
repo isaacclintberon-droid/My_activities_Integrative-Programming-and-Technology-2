@@ -1,0 +1,22 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="hotel-header text-center">
+      <h1>Beron's Hotel</h1>
+      <p>Hotel Management System</p>
+    </div>
+
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" required [(ngModel)]="username" name="username" placeholder="Enter username">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" required [(ngModel)]="password" name="password" placeholder="Enter password">
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
