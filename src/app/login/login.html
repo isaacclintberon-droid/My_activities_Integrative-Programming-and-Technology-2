@@ -1,68 +1,123 @@
 <div class="login-wrapper">
   <div class="login-card">
 
+    <!-- HEADER -->
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
       <p>Hotel Management System</p>
     </div>
 
-    <!-- LOGIN FORM -->
-    <form (ngSubmit)="login()" *ngIf="!showRegister">
+    <!-- LOGIN -->
+    <form *ngIf="!isSignUpMode" [formGroup]="loginForm">
+
       <div class="input-group">
         <label>Username</label>
-        <input type="text" required [(ngModel)]="username" name="username">
+        <input type="text" formControlName="username">
+
+        <div class="error" *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.errors">
+          <span *ngIf="loginForm.get('username')?.errors?.['required']">Username is required</span>
+          <span *ngIf="loginForm.get('username')?.errors?.['minlength']">Min 3 characters</span>
+        </div>
       </div>
 
       <div class="input-group">
         <label>Password</label>
-        <input type="password" required [(ngModel)]="password" name="password">
+        <input type="password" formControlName="password">
+
+        <div class="error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors">
+          <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+        </div>
       </div>
 
-      <button type="submit">Login</button>
+      <button type="button" (click)="login()">Login</button>
 
       <p class="switch-text">
         Don't have an account?
-        <span (click)="toggleRegister()">Register</span>
+        <span (click)="toggleSignUp()">Register</span>
       </p>
+
     </form>
 
-    <!-- REGISTER FORM -->
-    <form (ngSubmit)="register()" *ngIf="showRegister">
+    <!-- SIGN UP -->
+    <form *ngIf="isSignUpMode" [formGroup]="loginForm">
+
       <div class="input-group">
         <label>Username</label>
-        <input type="text" required [(ngModel)]="regUsername" name="regUsername">
+        <input type="text" formControlName="username">
+
+        <div class="error" *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.errors">
+          <span *ngIf="loginForm.get('username')?.errors?.['required']">Username is required</span>
+          <span *ngIf="loginForm.get('username')?.errors?.['minlength']">Min 3 characters</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" formControlName="email">
+
+        <div class="error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors">
+          <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</span>
+          <span *ngIf="loginForm.get('email')?.errors?.['email']">Invalid email</span>
+        </div>
       </div>
 
       <div class="input-group">
         <label>Password</label>
-        <input type="password" required [(ngModel)]="regPassword" name="regPassword">
+        <input type="password" formControlName="password">
+
+        <div class="error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors">
+          <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+          <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Min 5 characters</span>
+          <span *ngIf="loginForm.get('password')?.errors?.['maxlength']">Max 10 characters</span>
+        </div>
       </div>
 
-      <button type="submit">Sign Up</button>
+      <div class="input-group">
+        <label>Confirm Password</label>
+        <input type="password" formControlName="confirmPassword">
+
+        <div class="error" *ngIf="loginForm.get('confirmPassword')?.touched && loginForm.get('confirmPassword')?.errors">
+          Confirm password is required
+        </div>
+
+        <div class="error"
+          *ngIf="loginForm.value.password !== loginForm.value.confirmPassword && loginForm.get('confirmPassword')?.touched">
+          Passwords do not match
+        </div>
+      </div>
+
+      <button type="button" (click)="register()">Register</button>
 
       <p class="switch-text">
         Already have an account?
-        <span (click)="toggleRegister()">Login</span>
+        <span (click)="toggleSignUp()">Login</span>
       </p>
+
     </form>
 
-    <!-- REGISTERED USERS TABLE -->
+    <!-- USERS TABLE INSIDE CARD -->
     <div class="user-table" *ngIf="users.length > 0">
+
       <h3>Registered Users</h3>
+
       <table>
         <thead>
           <tr>
             <th>Username</th>
-            <th>Password</th>
+            <th>Email</th>
           </tr>
         </thead>
+
         <tbody>
           <tr *ngFor="let user of users">
             <td>{{ user.username }}</td>
-            <td>{{ user.password }}</td>
+            <td>{{ user.email }}</td>
           </tr>
         </tbody>
       </table>
+
+      <button (click)="clearTable()">Clear Users</button>
+
     </div>
 
   </div>

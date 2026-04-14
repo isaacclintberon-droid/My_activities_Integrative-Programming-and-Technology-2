@@ -146,3 +146,8 @@ button:hover {
 .user-table tr:nth-child(even) {
   background: rgba(255,255,255,0.1);
 }
+.error {
+  color: #ff6b6b;
+  font-size: 12px;
+  margin-top: 4px;
+}
