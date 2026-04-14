@@ -11,8 +11,12 @@ import { Router } from '@angular/router';
 })
 export class Login {
 
-    username = '';
+  username = '';
   password = '';
+  regUsername = '';
+  regPassword = '';
+  showRegister = false;
+  users: any[] = [];
 
   private router: Router;
 
@@ -32,5 +36,20 @@ export class Login {
     this.username = '';
     this.password = '';
   }
+  toggleRegister() {
+    this.showRegister = !this.showRegister;
+  }
+  register() {
+    this.users.push({
+      username: this.regUsername,
+      password: this.regPassword
+    });
 
+    // Clear inputs
+    this.regUsername = '';
+    this.regPassword = '';
+
+    alert('User registered!');
+  }
+  
 }

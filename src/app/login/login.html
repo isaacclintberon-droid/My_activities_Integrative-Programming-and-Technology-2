@@ -1,22 +1,69 @@
 <div class="login-wrapper">
   <div class="login-card">
+
     <div class="hotel-header text-center">
       <h1>Beron's Hotel</h1>
       <p>Hotel Management System</p>
     </div>
 
-    <form (ngSubmit)="login()" #loginForm="ngForm">
+    <!-- LOGIN FORM -->
+    <form (ngSubmit)="login()" *ngIf="!showRegister">
       <div class="input-group">
         <label>Username</label>
-        <input type="text" required [(ngModel)]="username" name="username" placeholder="Enter username">
+        <input type="text" required [(ngModel)]="username" name="username">
       </div>
 
       <div class="input-group">
         <label>Password</label>
-        <input type="password" required [(ngModel)]="password" name="password" placeholder="Enter password">
+        <input type="password" required [(ngModel)]="password" name="password">
       </div>
 
       <button type="submit">Login</button>
+
+      <p class="switch-text">
+        Don't have an account?
+        <span (click)="toggleRegister()">Register</span>
+      </p>
     </form>
+
+    <!-- REGISTER FORM -->
+    <form (ngSubmit)="register()" *ngIf="showRegister">
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" required [(ngModel)]="regUsername" name="regUsername">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" required [(ngModel)]="regPassword" name="regPassword">
+      </div>
+
+      <button type="submit">Sign Up</button>
+
+      <p class="switch-text">
+        Already have an account?
+        <span (click)="toggleRegister()">Login</span>
+      </p>
+    </form>
+
+    <!-- REGISTERED USERS TABLE -->
+    <div class="user-table" *ngIf="users.length > 0">
+      <h3>Registered Users</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Password</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.username }}</td>
+            <td>{{ user.password }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
   </div>
 </div>
